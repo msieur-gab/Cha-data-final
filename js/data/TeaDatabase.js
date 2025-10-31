@@ -15,13 +15,16 @@ export const teaDatabase = [
         flavorProfile: ["umami", "marine", "sweet", "grass", "seaweed"],
         processingMethods: ["shade-grown", "steamed", "rolled", "dried"],
         geography: {
-            altitude: 200,    // Uji region average
-            humidity: 75,     // High humidity region
+            location: "Uji",
+            province: "Kyoto Prefecture",
+            country: "Japan",
             latitude: 34.88,  // Uji coordinates
             longitude: 135.80,
-            // harvestMonth: 4,   // April harvest
+            altitude: 200,    // Uji region average
+            humidity: 75,     // High humidity region
             temperature: 15.5, // Average temperature in Uji
             solarRadiation: 165 // Moderate solar radiation
+            // harvestMonth: 4   // April harvest
         }
        
     },
@@ -75,6 +78,40 @@ export const teaDatabase = [
             supporting: "grounding"
         }
     },
+    {
+        "id": "1745320899053",
+        "name": "ervin",
+        "originalName": "ertewrt",
+        "type": "oolong",
+        "subType": "",
+        "caffeineLevel": 3,
+        "lTheanineLevel": 7,
+        "flavorProfile": [
+          "osmanthus",
+          "honey",
+          "mineral",
+          "roasted",
+          "woody"
+        ],
+        "processingMethods": [
+          "rolled",
+          "rock-fired",
+          "medium-roast",
+          "partial-oxidation"
+        ],
+        "geography": {
+          "location": "Munich, Upper Bavaria",
+          "province": "Bavaria",
+          "country": "Germany",
+          "latitude": 48.13743,
+          "longitude": 11.57549,
+          "altitude": 524,
+          "humidity": 70.3,
+          "temperature": 6.4,
+          "solarRadiation": 130.6
+        },
+        "dateAdded": "2025-04-22T11:21:39.054Z"
+      },
 
     {
         name: "Ali Shan Oolong",

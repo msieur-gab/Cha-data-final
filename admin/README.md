@@ -1,73 +1,80 @@
-# Tea Details Recorder
 
-A web-based application for recording, organizing and exporting detailed tea information. This application allows tea enthusiasts to create comprehensive records of different teas, including their processing methods, flavor profiles, and other important characteristics.
+# Tea Details Recorder (Refactored)
+
+A web-based application for recording, organizing, and exporting detailed tea information. This application allows tea enthusiasts to create comprehensive records of different teas, including their processing methods, flavor profiles, origin details, and geographic/climate data.
 
 ## Features
 
 - Record detailed tea information including:
-  - Tea name and original name (e.g., in Chinese)
+  - Tea name and optional original name
   - Tea type/family (White, Green, Yellow, Oolong, Black, Pu'er)
-  - Processing methods with detailed descriptions
-  - Flavor profiles with comprehensive flavor notes
-  - Oxidation level and key characteristics
-  - Custom notes
-
-- Dynamic suggestions based on tea type:
-  - Suggested processing methods specific to each tea type
-  - Suggested flavor profiles commonly associated with each tea type
-
-- Add and remove processing methods and flavor profiles as dismissable chips
-
-- View, manage, and delete your tea records
-
-- Export all tea records as structured JSON for backup or sharing
+  - Processing methods (with suggestions and autocomplete)
+  - Flavor profiles (with suggestions and autocomplete)
+  - Caffeine and L-Theanine levels (0-10 scale)
+  - Detailed origin information (Location search, auto-populating country/province/coordinates)
+  - Optional: Auto-estimated altitude via API
+  - Optional: Average climate data (Temperature, Humidity, Solar Radiation) via API
+- Dynamic suggestions for processing methods and flavor profiles based on selected tea type.
+- Add/remove processing methods and flavor profiles as dismissable chips.
+- View, manage, and delete saved tea records locally.
+- View detailed record information in a modal window.
+- Copy individual record data as JSON from the modal.
+- Data persists in browser's localStorage.
 
 ## Project Structure
 
 ```
-/
-├── index.html          # Main HTML file with form structure
+/admin
+├── index.html                 # Main HTML structure
 ├── css/
-│   └── styles.css      # Styling for the application
+│   └── main.css               # Combined application styles
+│
 ├── js/
-│   ├── app.js          # Main application logic
-│   └── data.js         # Tea data definitions (types, processing methods, flavors)
-└── README.md           # This documentation file
+│   ├── app.js                 # Main application entry point & orchestration
+│   │
+│   ├── services/              # Modules for external interactions
+│   │   ├── storageService.js  # Handles localStorage CRUD operations
+│   │   └── geoService.js      # Handles external Geo/Weather API calls
+│   │
+│   ├── modules/               # Core application logic modules
+│   │   ├── teaData.js         # Static data definitions (types, methods, flavors, suggestions)
+│   │   ├── recordHandler.js   # Creates, validates, formats tea record objects
+│   │   ├── formUI.js          # Manages main form inputs, chips, suggestions
+│   │   ├── recordListUI.js    # Manages the display and interaction of saved records list/modal
+│   │   ├── geoUI.js           # Manages UI interactions for the geography section
+│   │   └── autocomplete.js    # Reusable autocomplete component logic
+│   │
+│   └── utils/                   # Common utility functions
+│       ├── formatters.js        # Text formatting helpers
+│       └── clipboard.js         # Clipboard copy helper
+│
+└── README.md                  # This documentation file
 ```
-
-## Tea Types Included
-
-- **White Tea**: Minimal oxidation (0-5%), least processed tea type
-- **Green Tea**: Very low oxidation (0-5%), heated immediately after picking
-- **Yellow Tea**: Low oxidation (5-10%), rare and expensive
-- **Oolong Tea**: Partial oxidation (10-80%), highly varied flavor profiles
-- **Black Tea**: Full oxidation (100%), strong flavor
-- **Pu'er Tea**: Post-fermented, aged tea that improves over time
 
 ## Usage
 
-1. Open `index.html` in a web browser
-2. Fill in the tea name and original name (if applicable)
-3. Select a tea type from the dropdown menu
-4. Choose from suggested processing methods and flavor profiles by clicking on them
-5. Add any additional notes about the tea
-6. Click "Save Tea Record" to save the record
-7. View your saved records below the form
-8. Export all records as JSON by clicking the "Export All Records" button
+1.  Open `index.html` in a modern web browser (requires module support).
+2.  Fill in the basic tea information (Name, Type).
+3.  Select processing methods and flavor profiles using suggestions or the autocomplete input fields. Added items appear as chips.
+4.  Optionally add Caffeine/L-Theanine levels.
+5.  Use the Geography section to search for the origin location.
+6.  Select a location from the search results to populate origin details.
+7.  Optionally adjust altitude or keep auto-estimate checked.
+8.  Click "Get Avg. Weather Data" to fetch climate information (optional).
+9.  Click "Save Tea Record" to save the data locally.
+10. View saved records below the form. Click "View" to see details in a modal or "Delete" to remove a record.
+11. From the modal, click "Copy JSON" to copy the detailed record data.
 
 ## Data Storage
 
-All tea records are stored in the browser's localStorage, allowing them to persist between sessions. The data can be exported as a JSON file for backup or sharing.
+All tea records are stored in the browser's **localStorage**. Clearing browser data will remove saved records. No data is sent to an external server for storage (only for geo/weather API calls).
 
-## Customization
+## Dependencies
 
-The application can be extended by modifying the data definitions in `js/data.js`:
-
-- Add new tea types to the `teaTypes` object
-- Add new processing methods to the `processingMethods` object
-- Add new flavor profiles to the `flavorProfiles` object
-- Modify the suggested processing methods and flavor profiles for each tea type
+- Relies on the [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api) for location search.
+- Relies on the [Open-Meteo Elevation API](https://open-meteo.com/en/docs/elevation-api) for altitude estimation.
+- Relies on the [Open-Meteo Forecast/Historical API](https://open-meteo.com/en/docs) for weather data.
 
 ## License
 
-MIT License 
+MIT License

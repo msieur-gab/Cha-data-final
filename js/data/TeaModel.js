@@ -13,9 +13,9 @@ export class TeaModel {
         // Chemical composition
         this.caffeineLevel = data.caffeineLevel || 0;
         this.lTheanineLevel = data.lTheanineLevel || 0;
-        this.catechinLevel = data.catechinLevel || 0;
-        this.totalPolyphenols = data.totalPolyphenols || 0;
-        this.aminoAcids = data.aminoAcids || 0;
+        // this.catechinLevel = data.catechinLevel || 0;
+        // this.totalPolyphenols = data.totalPolyphenols || 0;
+        // this.aminoAcids = data.aminoAcids || 0;
         
         // Processing information
         this.processing = {
